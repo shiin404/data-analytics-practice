@@ -31,3 +31,15 @@ python -m streamlit run dashboard.py
 Проверка: `python test_project.py`. Дополнительно: `python test_dashboard.py`.
 
 ![Приложение](screenshots/dashboard.png)
+
+## Дни 6–11
+
+Продолжение находится в [days06_11](days06_11/README.md): 100k продаж, очистка, RFM, SQL на миллионе строк и прогноз.
+
+```bash
+python days06_11/pipeline.py --mode daily
+python days06_11/pipeline.py --mode benchmark
+python -m streamlit run days06_11/dashboard.py
+```
+
+Seed 0404 выбран самостоятельно. Данные первых пяти дней сохранены.

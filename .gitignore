@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 .streamlit/secrets.toml
+days06_11/data/
+days06_11/*.tmp
+days06_11/*error.json
