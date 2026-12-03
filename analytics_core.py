@@ -1,10 +1,12 @@
-"""Общая загрузка, фильтрация и показатели для анализа и дашборда."""
+"""Загрузка и фильтрация продаж."""
+
 import sqlite3
 from contextlib import closing
 import pandas as pd
 from setup_db import DB_PATH
 
 SALE_COLUMNS = ["product", "category", "price", "quantity", "sale_date"]
+
 
 def load_sales(db_path=DB_PATH):
     if not db_path.exists():
@@ -15,8 +17,10 @@ def load_sales(db_path=DB_PATH):
     df["revenue"] = df["price"] * df["quantity"]
     return df
 
+
 def filter_sales(df, categories, products):
     return df.loc[df["category"].isin(categories) & df["product"].isin(products)].copy()
+
 
 def metrics(df):
     return {
@@ -25,6 +29,7 @@ def metrics(df):
         "records": len(df),
         "mean_price": float(df["price"].mean()) if not df.empty else 0.0,
     }
+
 
 def csv_bytes(df):
     exported = df.copy()

@@ -1,4 +1,5 @@
-"""День 1: создание учебной SQLite БД без повторной вставки начальных данных."""
+"""Создание базы с продажами."""
+
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -28,6 +29,7 @@ SALES = [
     ("Настольная лампа", "Дом", 18000, 2, "2026-11-10"),
 ]
 
+
 def setup_database(db_path=DB_PATH):
     with closing(sqlite3.connect(db_path)) as conn, conn:
         conn.execute("""CREATE TABLE IF NOT EXISTS sales (
@@ -40,10 +42,14 @@ def setup_database(db_path=DB_PATH):
         )""")
         conn.execute("CREATE TABLE IF NOT EXISTS project_steps (name TEXT PRIMARY KEY)")
         if not conn.execute("SELECT 1 FROM project_steps WHERE name='day1'").fetchone():
-            conn.executemany("""INSERT INTO sales
-                (product, category, price, quantity, sale_date) VALUES (?, ?, ?, ?, ?)""", SALES)
+            conn.executemany(
+                """INSERT INTO sales
+                (product, category, price, quantity, sale_date) VALUES (?, ?, ?, ?, ?)""",
+                SALES,
+            )
             conn.execute("INSERT INTO project_steps VALUES ('day1')")
         return conn.execute("SELECT COUNT(*) FROM sales").fetchone()[0]
+
 
 if __name__ == "__main__":
     print(f"База данных готова: {DB_PATH}; записей: {setup_database()}")

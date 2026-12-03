@@ -1,4 +1,5 @@
-"""День 1: все требуемые SQL запросы. Запуск: python check_db.py."""
+"""SQL-запросы для проверки базы."""
+
 import sqlite3
 from contextlib import closing
 from setup_db import DB_PATH
@@ -12,6 +13,7 @@ QUERIES = {
     "Категории": ("SELECT DISTINCT category FROM sales ORDER BY category", ()),
 }
 
+
 def main():
     if not DB_PATH.exists():
         raise SystemExit("Сначала запустите python setup_db.py")
@@ -20,6 +22,7 @@ def main():
             print(f"\n{title}\nSQL: {query}; параметры: {parameters}")
             for row in conn.execute(query, parameters):
                 print(row)
+
 
 if __name__ == "__main__":
     main()
