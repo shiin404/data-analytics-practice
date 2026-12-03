@@ -1,0 +1,47 @@
+{
+  "started_utc": "2026-12-03T16:36:26.372335+00:00",
+  "seed": 404,
+  "mode": "daily",
+  "status": "ok",
+  "raw_rows": 100000,
+  "clean_rows": 97600,
+  "duplicates": 400,
+  "quarantine": 2400,
+  "revenue": 7964606011.0,
+  "raw_revenue": 8157554319.0,
+  "revenue_not_increased": true,
+  "raw_sha256": "ef64f2935b60222fce4a9d3b0ffb8de48f047e2d6de6b7257ea0000ec2d2073a",
+  "clean_sha256": "64fdb54e2084a1034f3e63ba8c98c456f6cfab86e0fedf835217e6a9944181d6",
+  "segments": {
+    "В зоне риска": 3811,
+    "Новые": 113,
+    "Постоянные": 6122,
+    "Прочие": 1670
+  },
+  "repeat_customer_share": 0.9165244110617958,
+  "mae_tenge": {
+    "lag7": 2448053.2333333334,
+    "mean7": 2284067.3142857137,
+    "mean14": 2162231.4547619047
+  },
+  "loss_revenue": 192948308.0,
+  "charts": [
+    "day06_categories.png",
+    "day06_checks.png",
+    "day06_monthly.png",
+    "day06_top10.png",
+    "day08_rfm.png",
+    "day08_segments.png",
+    "day10_forecast.png",
+    "day10_months.png",
+    "day10_weekdays.png"
+  ],
+  "sources": {
+    "sales": "data/clean_sales.csv",
+    "quality": "cleaning_report.json",
+    "segments": "customers.csv",
+    "forecast": "forecast_test.csv"
+  },
+  "individual_metric": "Доля клиентов с 2 и более оплаченными заказами",
+  "individual_check": "Очищенная выручка не превышает исходную"
+}

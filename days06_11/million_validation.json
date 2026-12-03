@@ -1,0 +1,8 @@
+{
+  "rows": 1000000,
+  "unique_sale_ids": 1000000,
+  "csv_paid_revenue": 81510013879,
+  "sql_paid_revenue": 81510013879,
+  "equal": true,
+  "batch_size": 50000
+}

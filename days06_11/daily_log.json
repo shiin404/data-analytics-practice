@@ -1,0 +1,49 @@
+{
+  "started_utc": "2026-12-03T16:36:26.372335+00:00",
+  "mode": "daily",
+  "seed": 404,
+  "stages": [
+    {
+      "stage": "generate_sales.py",
+      "seconds": 2.0091,
+      "status": "ok",
+      "output": "Готово: 100000 строк, seed=404\n"
+    },
+    {
+      "stage": "analyze_sales.py",
+      "seconds": 2.4159,
+      "status": "ok",
+      "output": "{'rows': 100000, 'orders': 50000, 'customers': 11811, 'paid_orders': 45102, 'return_row_share': 0.05816, 'return_order_share': 0.05816, 'revenue': 8157554319.0, 'average_order': 180869.01509910868, 'first_three_months': 2019427057.0, 'last_three_months': 2034886476.0, 'change_pct': 0.765534904883669}\n"
+    },
+    {
+      "stage": "corrupt_sales.py",
+      "seconds": 1.9771,
+      "status": "ok",
+      "output": "{'modified_original_rows': 3200, 'appended_duplicates': 400, 'original_rows': 100000, 'corrupted_input_rows': 100400, 'types': ['empty_customer', 'invalid_date', 'negative_price', 'unknown_status', 'invalid_quantity', 'unknown_product', 'status_spaces_case', 'decimal_comma']}\n"
+    },
+    {
+      "stage": "clean_sales.py",
+      "seconds": 3.1572,
+      "status": "ok",
+      "output": "{'input': 100400, 'clean': 97600, 'duplicates': 400, 'quarantine': 2400, 'reasons': {'unknown_status': 400, 'unknown_product': 400, 'category_mismatch': 400, 'invalid_customer_id': 400, 'invalid_quantity': 400, 'negative_price': 400, 'invalid_date': 400}, 'reject_share': 0.02390438247011952, 'balance_ok': True, 'revenue_before_corruption': 8157554319.0, 'revenue_after_cleaning': 7964606011.0, 'lost_revenue': 192948308.0, 'loss_note': 'Карантин исключает недостоверные строки. Очищенная выручка не объявляется истинной.'}\n"
+    },
+    {
+      "stage": "load_clean_db.py",
+      "seconds": 2.313,
+      "status": "ok",
+      "output": "{'loaded_rows': 97600}\n"
+    },
+    {
+      "stage": "segment.py",
+      "seconds": 2.5976,
+      "status": "ok",
+      "output": "{'as_of': '2026-01-01', 'risk_days': 90, 'comparison': [{'risk_days': 90, 'risk_customers': 3811}, {'risk_days': 120, 'risk_customers': 2587}], 'segments': {'В зоне риска': 3811, 'Новые': 113, 'Постоянные': 6122, 'Прочие': 1670}, 'repeat_customer_share': 0.9165244110617958, 'choice': '90 дней дают более ранний сигнал, чем 120; на синтетических данных нельзя доказать коммерческую оптимальность порога.'}\n"
+    },
+    {
+      "stage": "forecast.py",
+      "seconds": 2.6184,
+      "status": "ok",
+      "output": "{'scenario': 'Один день вперёд с ежедневным обновлением факта, не прогноз месяца из одной точки', 'train_end': '2025-12-01', 'test_start': '2025-12-02', 'test_end': '2025-12-31', 'test_days': 30, 'mae_tenge': {'lag7': 2448053.2333333334, 'mean7': 2284067.3142857137, 'mean14': 2162231.4547619047}, 'validation_mae_tenge': {'mean7': 1374143.2952380953, 'mean14': 1334108.352380953}, 'rolling_window_selected': 'mean14', 'selected_model': 'mean14', 'next_date': '2026-01-01', 'next_day_estimates': {'lag7': 24710023.0, 'mean7': 21234660.714285713, 'mean14': 21791607.42857143}, 'next_day_selected': 21791607.42857143, 'limitations': 'Синтетические данные. Окно выбрано на предыдущих 30 днях. Выбор финальной модели по тестовому MAE — учебное сравнение; для независимой оценки нужен новый период. Случайная разбивка нарушила бы порядок времени.'}\n"
+    }
+  ]
+}

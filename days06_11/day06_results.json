@@ -1,0 +1,13 @@
+{
+  "rows": 100000,
+  "orders": 50000,
+  "customers": 11811,
+  "paid_orders": 45102,
+  "return_row_share": 0.05816,
+  "return_order_share": 0.05816,
+  "revenue": 8157554319.0,
+  "average_order": 180869.01509910868,
+  "first_three_months": 2019427057.0,
+  "last_three_months": 2034886476.0,
+  "change_pct": 0.765534904883669
+}

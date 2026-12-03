@@ -1,0 +1,10 @@
+{
+  "seed": 404,
+  "rows": 100000,
+  "benchmark_rows": 1000000,
+  "batch_size": 50000,
+  "risk_days": 90,
+  "risk_compare_days": 120,
+  "short_start": "2025-08-11",
+  "short_end": "2025-08-18"
+}

@@ -1,0 +1,25 @@
+{
+  "started_utc": "2026-12-03T16:35:46.354136+00:00",
+  "mode": "benchmark",
+  "seed": 404,
+  "stages": [
+    {
+      "stage": "generate_sales.py",
+      "seconds": 4.8401,
+      "status": "ok",
+      "output": "Готово: 1000000 строк, seed=404\n"
+    },
+    {
+      "stage": "load_million.py",
+      "seconds": 6.0914,
+      "status": "ok",
+      "output": "{'rows': 1000000, 'unique_sale_ids': 1000000, 'csv_paid_revenue': 81510013879, 'sql_paid_revenue': 81510013879, 'equal': True, 'batch_size': 50000}\n"
+    },
+    {
+      "stage": "benchmark.py",
+      "seconds": 13.9432,
+      "status": "ok",
+      "output": "{'half_year': {'before': 0.3593492999998489, 'after': 1.2539643999998589}, 'seven_days': {'before': 0.14454949999981181, 'after': 0.045368799999778275}}\n"
+    }
+  ]
+}

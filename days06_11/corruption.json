@@ -1,0 +1,16 @@
+{
+  "modified_original_rows": 3200,
+  "appended_duplicates": 400,
+  "original_rows": 100000,
+  "corrupted_input_rows": 100400,
+  "types": [
+    "empty_customer",
+    "invalid_date",
+    "negative_price",
+    "unknown_status",
+    "invalid_quantity",
+    "unknown_product",
+    "status_spaces_case",
+    "decimal_comma"
+  ]
+}

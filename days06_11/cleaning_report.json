@@ -1,0 +1,21 @@
+{
+  "input": 100400,
+  "clean": 97600,
+  "duplicates": 400,
+  "quarantine": 2400,
+  "reasons": {
+    "unknown_status": 400,
+    "unknown_product": 400,
+    "category_mismatch": 400,
+    "invalid_customer_id": 400,
+    "invalid_quantity": 400,
+    "negative_price": 400,
+    "invalid_date": 400
+  },
+  "reject_share": 0.02390438247011952,
+  "balance_ok": true,
+  "revenue_before_corruption": 8157554319.0,
+  "revenue_after_cleaning": 7964606011.0,
+  "lost_revenue": 192948308.0,
+  "loss_note": "Карантин исключает недостоверные строки. Очищенная выручка не объявляется истинной."
+}
